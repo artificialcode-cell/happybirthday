@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Meenakshi!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- Reset & Core Layout --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+            transition: background 1s ease;
+        }
+
+        body.party-mode {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+        }
+
+        /* --- The Main Card --- */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            transform: scale(0.9);
+            opacity: 0;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* --- Typography --- */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63384;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p.message {
+            font-size: 1.1rem;
+            color: #555;
+            min-height: 60px; /* Space for typing text */
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* --- Button --- */
+        .btn {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- Hidden Elements (appear on click) --- */
+        .hidden-content {
+            display: none;
+        }
+
+        /* --- Animations --- */
+        @keyframes popIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Balloons & Confetti Styles --- */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 40px;
+            height: 50px;
+            background: #ff5e57;
+            border-radius: 50%;
+            z-index: 1;
+            animation: float 5s linear infinite;
+        }
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 15px;
+            background: #333;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="initial-view">
+            <h1>Hey Meenakshi!</h1>
+            <p style="margin-bottom: 20px; font-size: 1.2rem;">I have a surprise for you.</p>
+            <button class="btn" onclick="startParty()">Click Me ✨</button>
+        </div>
+
+        <div id="party-view" class="hidden-content">
+            <h1>Happy Birthday!</h1>
+            <h2>Meenakshi 🎂</h2>
+            <p class="message" id="typing-text"></p>
+            <div style="font-size: 3rem; margin-top: 10px;">🎉🎁🎈</div>
+        </div>
+    </div>
+
+    <script>
+        function startParty() {
+            // 1. Switch Views
+            document.getElementById('initial-view').style.display = 'none';
+            document.getElementById('party-view').style.display = 'block';
+            
+            // 2. Change Background
+            document.body.classList.add('party-mode');
+
+            // 3. Start Animations
+            startConfetti();
+            createBalloons();
+            
+            // 4. Typewriter Text
+            const text = "Wishing you a day filled with happiness and a year filled with joy. You are amazing! Have a fantastic celebration!";
+            const textElement = document.getElementById('typing-text');
+            let index = 0;
+
+            function typeWriter() {
+                if (index < text.length) {
+                    textElement.innerHTML += text.charAt(index);
+                    index++;
+                    setTimeout(typeWriter, 50);
+                }
+            }
+            typeWriter();
+
+            // Optional: Play Music (Uncomment if you add an mp3 file)
+            // document.getElementById('bg-music').play();
+        }
+
+        // --- Confetti Engine ---
+        function startConfetti() {
+            const colors = ['#ff5e57', '#d2dae2', '#485460', '#ffa801', '#3c40c6', '#0be881'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Random properties
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -10 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.opacity = Math.random();
+                
+                document.body.appendChild(confetti);
+                
+                // Cleanup after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // --- Balloon Engine ---
+        function createBalloons() {
+            const colors = ['rgba(255, 94, 87, 0.8)', 'rgba(255, 168, 1, 0.8)', 'rgba(11, 232, 129, 0.8)', 'rgba(60, 64, 198, 0.8)'];
+            
+            setInterval(() => {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                
+                document.body.appendChild(balloon);
+
+                // Cleanup
+                setTimeout(() => {
+                    balloon.remove();
+                }, 10000);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
